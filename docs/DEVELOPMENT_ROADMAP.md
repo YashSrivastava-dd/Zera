@@ -13,7 +13,8 @@ Phases are sequential. Subphases may be executed one at a time per [PROJECT_STAT
 | 1.3 | Flutter application initialisation | `apps/mobile`, Riverpod, GoRouter, home screen, tests (**done**) |
 | 1.4 | FastAPI backend initialisation | Health, capabilities, config, tests, docs (**done**) |
 | 1.5 | Toolchain, local CI, env validation | Scripts, Makefile, GitHub Actions (dispatch), docs (**done**) |
-| 1.6 | Phase 1 review / merge prep | Merge `feature/zera-foundation` → `main` when ready (optional) |
+| 1.6 | Flutter ↔ FastAPI integration | Dio, Riverpod, offline status, tests (**done**) |
+| 1.7 | Phase 1 review / merge prep | Merge `feature/zera-foundation` → `main` when ready (optional) |
 
 ## Phase 2: Design System and User Interface
 
