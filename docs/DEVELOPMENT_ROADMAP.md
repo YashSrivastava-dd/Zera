@@ -11,8 +11,8 @@ Phases are sequential. Subphases may be executed one at a time per [PROJECT_STAT
 | 1.1 | Environment audit and blueprint | Toolchain audit, docs, architecture (**done**) |
 | 1.2 | Environment setup, Git, monorepo init | Git feature branch, monorepo skeleton, root config, standards, Cursor rules, first push |
 | 1.3 | Flutter application initialisation | `apps/mobile`, Riverpod, GoRouter, home screen, tests (**done**) |
-| 1.4 | Toolchain and local CI | Xcode, CocoaPods, Android SDK (optional), Python 3.11+ venv, `scripts/doctor` |
-| 1.5 | Phase 1 review | Status update, merge feature branch when ready |
+| 1.4 | FastAPI backend initialisation | Health, capabilities, config, tests, docs (**done**) |
+| 1.5 | Toolchain, local CI, phase review | Xcode/CocoaPods (optional), `scripts/doctor`, merge prep |
 
 ## Phase 2: Design System and User Interface
 

@@ -8,15 +8,15 @@ Founder: Yash Srivastava · [GitHub](https://github.com/YashSrivastava-dd/Zera)
 ## Status
 
 - **Phase:** 1 — Project Foundation
-- **Subphase:** 1.3 — Flutter application initialisation (**complete**)
+- **Subphase:** 1.4 — FastAPI backend initialisation (**complete**)
 - See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for current work and next steps.
 
 ## Repository layout
 
 ```
 apps/mobile/          # Flutter app (Riverpod, GoRouter — see docs/FLUTTER_SETUP.md)
-backend/
-  app/                # FastAPI package (not scaffolded yet)
+backend/              # FastAPI (optional LAN service) — see docs/BACKEND_SETUP.md
+  app/
   tests/
 docs/                 # Vision, roadmap, standards, audits
 scripts/              # Dev helpers
@@ -44,6 +44,8 @@ infra/                # Local deployment notes (future)
 | [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | 15 phases and subphases |
 | [docs/DEVELOPMENT_STANDARDS.md](docs/DEVELOPMENT_STANDARDS.md) | Git, naming, testing, privacy |
 | [docs/FLUTTER_SETUP.md](docs/FLUTTER_SETUP.md) | Mobile toolchain, commands, build status |
+| [docs/BACKEND_SETUP.md](docs/BACKEND_SETUP.md) | Python venv, run, test |
+| [docs/API_SPECIFICATION.md](docs/API_SPECIFICATION.md) | REST endpoints and errors |
 | [docs/ENVIRONMENT_AUDIT.md](docs/ENVIRONMENT_AUDIT.md) | Machine and toolchain audit |
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Live status and next action |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture and technology decisions |

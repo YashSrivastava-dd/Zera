@@ -4,6 +4,26 @@ Architecture and technology decision log. Newest entries at the top.
 
 ---
 
+## ADR-012 — Backend Python via uv and pinned requirements (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Backend uses `backend/.venv` (Python 3.12 from `uv`), dependencies in `pyproject.toml` plus compiled `requirements.txt`. No DB/AI packages in Phase 1.4. Bind `HOST=127.0.0.1` by default; no open CORS.
+
+**Consequences:** Install `uv` once per machine; system Python 3.9 unused for ZERA API.
+
+---
+
+## ADR-013 — Capabilities endpoint honesty (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** `GET /api/v1/capabilities` reports feature flags **only** when implemented and operational. Phase 1.4 returns all domain/AI flags `false`; `backend_available` is `true` when the API process responds.
+
+**Consequences:** Flutter can probe safely without mocked AI.
+
+---
+
 ## ADR-010 — Flutter SDK install location (2026-12-13)
 
 **Status:** Accepted

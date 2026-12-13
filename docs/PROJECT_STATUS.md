@@ -2,59 +2,57 @@
 
 **Last updated:** 2026-12-13
 **Current phase:** 1 — Project Foundation
-**Current subphase:** 1.3 — Flutter Application Initialisation (**complete**)
+**Current subphase:** 1.4 — Python FastAPI Backend Initialisation (**complete**)
 
 ---
 
-## Completed (Phase 1.2)
-
-- [x] Monorepo bootstrap, Git, standards, Cursor rules on `feature/zera-foundation`
-
 ## Completed (Phase 1.3)
 
-- [x] Flutter stable 3.50.3 installed at `~/development/flutter`
-- [x] `flutter create` in `apps/mobile` (iOS + Android only); `com.zerokm.zera`, v0.1.0+1
-- [x] Feature-first `lib/` layout, Riverpod + GoRouter + Dio (Dio not wired yet)
-- [x] OLED home screen with tagline; offline-capable bootstrap
-- [x] Widget tests (7); `flutter analyze` clean; `pubspec.lock` committed
-- [x] `docs/FLUTTER_SETUP.md`
+- [x] Flutter app at `apps/mobile/` (Riverpod, GoRouter, home screen, tests)
 
-## Installed dependencies (system)
+## Completed (Phase 1.4)
 
-| Component | Version | Status |
-|-----------|---------|--------|
-| Flutter | 3.50.3 stable | **VERIFIED** |
-| Dart | 3.14.3 | **VERIFIED** |
-| Xcode | — | **MISSING** |
-| CocoaPods | — | **MISSING** |
-| Android SDK | — | **MISSING** |
+- [x] Python 3.12 venv at `backend/.venv` (uv; not committed)
+- [x] FastAPI app: config, logging, request ID, error envelope
+- [x] `GET /health`, `GET /api/v1/health`, `GET /api/v1/capabilities`
+- [x] Pytest (**12 passed**), Ruff check/format clean
+- [x] Live HTTP verification on 127.0.0.1:8000 (httpx)
+- [x] `backend/README.md`, `docs/BACKEND_SETUP.md`, `docs/API_SPECIFICATION.md`
+- [x] `requirements.txt` pinned compile
 
-## Build / test results (Phase 1.3)
+## Flutter (unchanged)
 
-| Check | Result |
+Phase 1.4 did **not** modify Flutter app code. Mobile still offline-first.
+
+## Backend toolchain
+
+| Item | Status |
+|------|--------|
+| Python 3.12.16 (venv) | **VERIFIED** |
+| FastAPI 0.168.0 | **VERIFIED** |
+| Uvicorn 0.56.0 | **VERIFIED** |
+
+## Test results (Phase 1.4)
+
+| Suite | Result |
 |-------|--------|
-| `flutter analyze` | **Pass** |
-| `flutter test` | **Pass** (7/7) |
-| `flutter build ios --simulator` | **Fail** — iOS not configured (no full Xcode) |
-| `flutter build apk --debug` | **Fail** — no Android SDK |
-| Simulator screenshot | **N/A** — no iOS Simulator |
+| `pytest -v` | **12 passed**, 0 failed, 0 skipped |
+| `ruff check .` | **Pass** |
+| `ruff format --check .` | **Pass** |
 
-## Known issues / blockers
+## Known blockers (unchanged for mobile)
 
-| ID | Issue | Severity |
-|----|-------|----------|
-| K-006 | Full Xcode not installed | High — blocks iOS run |
-| K-007 | CocoaPods missing | High — blocks iOS plugins later |
-| K-008 | Android SDK missing | Medium — blocks Android builds |
-| K-004 | Legacy iCloud Flutter path | Low — ignore; use `~/development/flutter` |
+| ID | Issue |
+|----|-------|
+| K-006 | Xcode not installed |
+| K-008 | Android SDK missing |
 
-## Pending (Phase 1.4)
+## Pending (Phase 1.5)
 
-- [ ] Install Xcode + CocoaPods; verify `flutter build ios --simulator`
-- [ ] Optional Android Studio / SDK
-- [ ] Python 3.11+ backend venv (can parallelize with 1.4)
-- [ ] Local CI scripts under `scripts/`
+- [ ] Local CI / doctor scripts
+- [ ] Xcode + CocoaPods (mobile run)
+- [ ] Optional merge of `feature/zera-foundation` → `main`
 
 ## Next development action
 
-**Stop after 1.3.** Begin **Phase 1.4** only when instructed.
+**Stop after 1.4.** Begin **Phase 1.5** only when instructed.
