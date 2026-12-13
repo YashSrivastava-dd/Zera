@@ -27,6 +27,13 @@
 - Expected if Android Studio is not installed. Secondary for ZERA v1.
 - `flutter doctor` Android section can be ignored until you need Android builds.
 
+## Flutter cannot reach backend
+
+- Simulator: `API_BASE_URL=http://127.0.0.1:8000` and `make backend`.
+- Android emulator: use `http://10.0.2.2:8000`, not `127.0.0.1`.
+- Physical phone: `127.0.0.1` is the phone itself — set `--dart-define=API_BASE_URL=http://<your-mac-lan-ip>:8000` and bind backend only after security review (Phase 1.6 keeps API on localhost).
+- Grey **Local mode** is expected when FastAPI is not running.
+
 ## Backend port 8000 in use
 
 ```bash

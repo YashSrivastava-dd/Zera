@@ -8,7 +8,7 @@ Founder: Yash Srivastava · [GitHub](https://github.com/YashSrivastava-dd/Zera)
 ## Status
 
 - **Phase:** 1 — Project Foundation
-- **Subphase:** 1.5 — Toolchain, local CI, environment validation (**complete**)
+- **Subphase:** 1.6 — Flutter ↔ FastAPI integration (**complete**)
 - See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for current work and next steps.
 
 ## Repository layout
@@ -58,6 +58,7 @@ make check     # full local validation
 | [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md) | Setup, PATH, Makefile |
 | [docs/LOCAL_CI.md](docs/LOCAL_CI.md) | Scripts and GitHub Actions |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common errors |
+| [docs/FLUTTER_BACKEND_INTEGRATION.md](docs/FLUTTER_BACKEND_INTEGRATION.md) | Dio, Riverpod, offline status |
 | [docs/ENVIRONMENT_AUDIT.md](docs/ENVIRONMENT_AUDIT.md) | Machine and toolchain audit |
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Live status and next action |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture and technology decisions |

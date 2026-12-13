@@ -15,5 +15,5 @@ cd "${ZERA_MOBILE_DIR}"
 flutter pub get
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze
-flutter test
+flutter test --dart-define=ZERA_AUTO_CONNECT=false
 zera_log_ok "Mobile checks passed"

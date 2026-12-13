@@ -4,6 +4,16 @@ Architecture and technology decision log. Newest entries at the top.
 
 ---
 
+## ADR-016 — Flutter backend integration offline-first (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Mobile probes backend via Dio (`/health`, `/api/v1/health`, `/api/v1/capabilities`). `BackendConnectionNotifier` never blocks `runApp`. AI features gated on `capabilities.features.ai_chat`, not health alone. Base URL from `--dart-define=API_BASE_URL`.
+
+**Consequences:** Local mode remains default when FastAPI is off; no Flutter secrets.
+
+---
+
 ## ADR-014 — Local dev scripts and manual CI (2026-12-13)
 
 **Status:** Accepted

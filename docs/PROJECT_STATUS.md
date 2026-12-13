@@ -2,46 +2,39 @@
 
 **Last updated:** 2026-12-13
 **Current phase:** 1 — Project Foundation
-**Current subphase:** 1.5 — Development Toolchain, Local CI and Environment Validation (**complete**)
+**Current subphase:** 1.6 — Flutter and FastAPI Integration (**complete**)
 
 ---
 
-## Completed (Phase 1.5)
+## Completed (Phase 1.6)
 
-- [x] Verified blockers: Xcode, CocoaPods, Android SDK still missing; Flutter/uv on disk
-- [x] `~/.zshrc` backup + duplicate-safe `~/development/flutter/bin` PATH (`~/.local/bin` already present)
-- [x] Scripts: `doctor`, `setup_backend`, `run_backend`, `run_mobile`, `test_*`, `check_all`
-- [x] Root `Makefile` targets
-- [x] GitHub Actions `ci.yml` (**workflow_dispatch** only)
-- [x] Docs: `LOCAL_DEVELOPMENT.md`, `TROUBLESHOOTING.md`, `LOCAL_CI.md`
-- [x] Validation: **12** backend tests, **7** mobile tests, Ruff clean, `flutter analyze` clean
+- [x] `EnvironmentConfig` via `--dart-define` (dev/test/prod)
+- [x] Dio stack: client, interceptors, typed `ApiException`
+- [x] Models aligned with FastAPI: health, capabilities, errors, `BackendStatus`
+- [x] `BackendService` + Riverpod providers + connection notifier
+- [x] Offline-first home status + retry; debug diagnostics screen
+- [x] **17** widget/unit tests (+ optional live integration tests)
+- [x] Live API validation with running uvicorn (loopback)
+- [x] `docs/FLUTTER_BACKEND_INTEGRATION.md`
 
-## Toolchain matrix (summary)
-
-| Component | Status |
-|-----------|--------|
-| Flutter 3.50.3 / Dart 3.14.3 | READY |
-| uv / backend Python 3.12.16 | READY |
-| FastAPI backend | READY |
-| Xcode / Simulator | BLOCKED |
-| CocoaPods / Homebrew | BLOCKED / OPTIONAL |
-| Android SDK | OPTIONAL (not installed) |
-| Local scripts + Makefile | READY |
-| GitHub Actions CI config | READY (manual run) |
-
-## Test results (Phase 1.5 run)
+## Test results (Phase 1.6)
 
 | Suite | Passed | Failed | Skipped |
 |-------|--------|--------|---------|
-| pytest | 12 | 0 | 0 |
-| flutter test | 7 | 0 | 0 |
+| `flutter test` (with `ZERA_AUTO_CONNECT=false`) | **17** | 0 | 0 |
+| `pytest` (unchanged) | **12** | 0 | 0 |
+| Live integration (server up) | **2** | 0 | 0 |
 
-## Manual actions
+## Simulator / device
 
-1. Install **Xcode** from App Store → `xcode-select`, `xcodebuild -runFirstLaunch`, CocoaPods
-2. (Optional) Android Studio for Android builds
-3. Run GitHub **CI** workflow manually once to verify Linux runner
+- **iOS Simulator / physical device UI:** **NOT VERIFIED** (Xcode still missing)
+- **Loopback API + Dart client:** **VERIFIED** with FastAPI on `127.0.0.1:8000`
+
+## Blockers (unchanged)
+
+- Xcode / CocoaPods for on-device Flutter run
+- Physical phone → Mac API requires explicit LAN URL + security review
 
 ## Next development action
 
-**Stop after 1.5.** Phase **1.6** (merge prep) or **Phase 2** (Design System) only when instructed.
+**Stop after 1.6.** Phase **1.7** (merge prep) or **Phase 2** (design system) when instructed.

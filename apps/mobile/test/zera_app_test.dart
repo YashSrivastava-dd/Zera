@@ -6,12 +6,15 @@ import 'package:zera/core/config/app_config.dart';
 import 'package:zera/core/constants/app_constants.dart';
 import 'package:zera/features/home/presentation/screens/home_screen.dart';
 
+import 'helpers/test_provider_overrides.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   Future<void> pumpZeraApp(WidgetTester tester, {MediaQueryData? media}) async {
     await tester.pumpWidget(
       ProviderScope(
+        overrides: idleBackendOverrides,
         child: MediaQuery(
           data: media ?? MediaQueryData.fromView(tester.view),
           child: const ZeraApp(),
