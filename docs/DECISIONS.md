@@ -4,6 +4,26 @@ Architecture and technology decision log. Newest entries at the top.
 
 ---
 
+## ADR-010 — Flutter SDK install location (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Install Flutter stable via git clone to `~/development/flutter` (Phase 1.3). Add to PATH in shell manually; document in `docs/FLUTTER_SETUP.md`.
+
+**Consequences:** Xcode and CocoaPods still required for iOS run; Android SDK optional.
+
+---
+
+## ADR-011 — Material vs material_ui (2026-12-13)
+
+**Status:** Accepted (temporary)
+
+**Decision:** Phase 1.3 uses `MaterialApp.router` and `package:flutter/material.dart` per product spec. Analyzer ignores `deprecated_member_use` until Phase 2 evaluates migration to `material_ui`.
+
+**Consequences:** Clean `flutter analyze` without adopting material_ui in this subphase.
+
+---
+
 ## ADR-008 — Git workflow and infra directory (2026-12-13)
 
 **Status:** Accepted

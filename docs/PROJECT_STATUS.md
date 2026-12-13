@@ -2,65 +2,59 @@
 
 **Last updated:** 2026-12-13
 **Current phase:** 1 — Project Foundation
-**Current subphase:** 1.2 — Environment Setup, Git Configuration and Monorepo Initialisation (**complete**)
+**Current subphase:** 1.3 — Flutter Application Initialisation (**complete**)
 
 ---
 
-## Completed (Phase 1.1)
-
-- [x] Environment audit and architecture blueprint
-- [x] Core documentation set
-
 ## Completed (Phase 1.2)
 
-- [x] Local `git init`; remote `origin` → GitHub Zera
-- [x] Branch `feature/zera-foundation` (no direct `main` commits)
-- [x] Monorepo directories: `apps/mobile/`, `backend/app/`, `backend/tests/`, `scripts/`, `infra/`, `docs/`
-- [x] `.gitignore`, `.editorconfig`, `.env.example`
-- [x] `docs/DEVELOPMENT_STANDARDS.md`
-- [x] `.cursor/rules/zera.mdc`
-- [x] Updated README, ENVIRONMENT_AUDIT, DECISIONS, DEVELOPMENT_ROADMAP
-- [x] Toolchain re-verification (see blockers below)
-- [x] Commit `8cffa84` — `chore: initialize ZERA monorepo and development configuration`
-- [x] Push to `origin/feature/zera-foundation` (**VERIFIED**)
+- [x] Monorepo bootstrap, Git, standards, Cursor rules on `feature/zera-foundation`
 
-## Pending (Phase 1.3 — Toolchain setup)
+## Completed (Phase 1.3)
 
-- [ ] Install Homebrew (user-approved)
-- [ ] Install Flutter stable + `flutter doctor -v` clean for iOS
-- [ ] Install Xcode + CocoaPods
-- [ ] Python 3.11+ and `backend/.venv` with FastAPI stack pins
-- [ ] Optional: Android Studio (only if Android target needed)
-- [ ] Verify physical iPhone in `flutter devices`
+- [x] Flutter stable 3.50.3 installed at `~/development/flutter`
+- [x] `flutter create` in `apps/mobile` (iOS + Android only); `com.zerokm.zera`, v0.1.0+1
+- [x] Feature-first `lib/` layout, Riverpod + GoRouter + Dio (Dio not wired yet)
+- [x] OLED home screen with tagline; offline-capable bootstrap
+- [x] Widget tests (7); `flutter analyze` clean; `pubspec.lock` committed
+- [x] `docs/FLUTTER_SETUP.md`
 
-## Installed in 1.2 (project repo only)
+## Installed dependencies (system)
 
-- Repository configuration and documentation — no system SDK installs (per safe-change policy).
+| Component | Version | Status |
+|-----------|---------|--------|
+| Flutter | 3.50.3 stable | **VERIFIED** |
+| Dart | 3.14.3 | **VERIFIED** |
+| Xcode | — | **MISSING** |
+| CocoaPods | — | **MISSING** |
+| Android SDK | — | **MISSING** |
 
-## Missing dependencies (system)
+## Build / test results (Phase 1.3)
 
-| Tool | Blocker for |
-|------|-------------|
-| Homebrew | Flutter, Python 3.12, CocoaPods |
-| Flutter stable | Phase 2 |
-| Xcode + CocoaPods | iOS run |
-| Python 3.11+ | Backend best practice |
-| Ollama | Phase 5 (deferred) |
+| Check | Result |
+|-------|--------|
+| `flutter analyze` | **Pass** |
+| `flutter test` | **Pass** (7/7) |
+| `flutter build ios --simulator` | **Fail** — iOS not configured (no full Xcode) |
+| `flutter build apk --debug` | **Fail** — no Android SDK |
+| Simulator screenshot | **N/A** — no iOS Simulator |
 
-## Known issues
+## Known issues / blockers
 
 | ID | Issue | Severity |
 |----|-------|----------|
-| K-004 | iCloud-hosted Flutter SDK hangs when invoked | High — use fresh install |
-| K-005 | No Python 3.11+ on PATH | Medium — 1.3 |
-| K-002 | GitHub HTTPS push | **Resolved** — push succeeded (Dec 13) |
+| K-006 | Full Xcode not installed | High — blocks iOS run |
+| K-007 | CocoaPods missing | High — blocks iOS plugins later |
+| K-008 | Android SDK missing | Medium — blocks Android builds |
+| K-004 | Legacy iCloud Flutter path | Low — ignore; use `~/development/flutter` |
 
-## Test results
+## Pending (Phase 1.4)
 
-| Suite | Date | Result |
-|-------|------|--------|
-| Application tests | — | **NOT RUN** (no app code) |
+- [ ] Install Xcode + CocoaPods; verify `flutter build ios --simulator`
+- [ ] Optional Android Studio / SDK
+- [ ] Python 3.11+ backend venv (can parallelize with 1.4)
+- [ ] Local CI scripts under `scripts/`
 
 ## Next development action
 
-**Stop after 1.2.** When instructed, begin **Phase 1.3: Toolchain setup** only.
+**Stop after 1.3.** Begin **Phase 1.4** only when instructed.

@@ -1,6 +1,6 @@
 # ENVIRONMENT_AUDIT — ZERA
 
-**Last audit:** 2026-12-13 (Phase 1.2)
+**Last audit:** 2026-12-13 (Phase 1.3)
 **Machine:** MacBook Apple Silicon (M1-class), 8 GB RAM
 **Workspace:** `/Users/yashsrivastava/Desktop/zera`
 
@@ -38,9 +38,9 @@ Commands run where applicable; `flutter doctor -v` **NOT RUN** (no working Flutt
 |------|--------|-----------------|
 | Git | **VERIFIED** | 2.54.0 (Apple Git-157) |
 | Homebrew | **MISSING** | Not installed (`brew` not found) |
-| Flutter (stable) | **MISSING** | Not on PATH |
-| Flutter (iCloud copy) | **BLOCKED** | Path under iCloud Drive; `flutter --version` hung >3 min (likely incomplete/offline sync) |
-| Dart | **MISSING** | Requires Flutter SDK |
+| Flutter (stable) | **VERIFIED** | 3.50.3 at `~/development/flutter` |
+| Dart | **VERIFIED** | 3.14.3 |
+| Flutter (iCloud copy) | **BLOCKED** | Legacy path; do not use |
 | Python 3.11+ | **MISSING** | System only: **3.9.6** (`/usr/bin/python3`) |
 | pip | **VERIFIED** | 21.2.4 (system) |
 | Xcode (app) | **MISSING** | `/Applications/Xcode.app` absent |

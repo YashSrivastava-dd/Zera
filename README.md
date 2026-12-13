@@ -8,13 +8,13 @@ Founder: Yash Srivastava · [GitHub](https://github.com/YashSrivastava-dd/Zera)
 ## Status
 
 - **Phase:** 1 — Project Foundation
-- **Subphase:** 1.2 — Environment setup, Git, monorepo init
+- **Subphase:** 1.3 — Flutter application initialisation (**complete**)
 - See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for current work and next steps.
 
 ## Repository layout
 
 ```
-apps/mobile/          # Flutter app (not scaffolded yet)
+apps/mobile/          # Flutter app (Riverpod, GoRouter — see docs/FLUTTER_SETUP.md)
 backend/
   app/                # FastAPI package (not scaffolded yet)
   tests/
@@ -43,6 +43,7 @@ infra/                # Local deployment notes (future)
 | [docs/PROJECT_VISION.md](docs/PROJECT_VISION.md) | Product vision and long-term scope |
 | [docs/DEVELOPMENT_ROADMAP.md](docs/DEVELOPMENT_ROADMAP.md) | 15 phases and subphases |
 | [docs/DEVELOPMENT_STANDARDS.md](docs/DEVELOPMENT_STANDARDS.md) | Git, naming, testing, privacy |
+| [docs/FLUTTER_SETUP.md](docs/FLUTTER_SETUP.md) | Mobile toolchain, commands, build status |
 | [docs/ENVIRONMENT_AUDIT.md](docs/ENVIRONMENT_AUDIT.md) | Machine and toolchain audit |
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Live status and next action |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture and technology decisions |
