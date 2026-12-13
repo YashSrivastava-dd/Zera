@@ -1,0 +1,15 @@
+---
+description: ZERA monorepo standards — mobile, backend, privacy, phased delivery
+alwaysApply: true
+---
+
+# ZERA project rules
+
+- **Stack:** Flutter/Dart (mobile), Python/FastAPI (backend), Riverpod, GoRouter, Dio, Drift/SQLite, optional Ollama on LAN.
+- **Privacy-first:** Local-first data; encrypt sensitive fields; no real personal data in source; no secrets in Flutter client.
+- **Cost:** No mandatory paid services or cloud AI; `ENABLE_CLOUD_AI=false` by default.
+- **Health:** No unsupported medical claims; wellness features are non-clinical.
+- **Spirituality / Jyotish:** Planned learning modules; scripture with verified references; **deterministic** astronomical calculations (not LLM-generated positions); distinguish tradition vs science; no high-stakes authoritative advice from astrology.
+- **Phases:** Complete one subphase at a time; update `docs/PROJECT_STATUS.md` after each; do not auto-start the next subphase.
+- **Honesty:** Never claim unverified tests or features; preserve working functionality; avoid unnecessary architecture complexity.
+- **Details:** See root `AGENTS.md` and `docs/DEVELOPMENT_STANDARDS.md`.

@@ -1,0 +1,107 @@
+# --- Environment and secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.mobileprovision
+**/credentials.json
+**/secrets/
+**/signing/
+
+# --- Private user data (never commit) ---
+**/private_journal/**
+**/recordings/**
+**/medical/**
+**/financial/**
+**/birth_details/**
+*.sqlite
+*.sqlite3
+*.db
+**/databases/*.db
+
+# --- Local AI models ---
+**/models/**/*.gguf
+**/models/**/*.bin
+**/.ollama/
+**/ollama_models/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+backend/.venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Flutter / Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+**/build/
+**/.cxx/
+*.g.dart
+*.freezed.dart
+*.mocks.dart
+**/coverage/
+apps/mobile/.metadata
+
+# --- iOS ---
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/DerivedData/
+*.xcuserstate
+**/xcuserdata/
+
+# --- Android ---
+**/.gradle/
+**/local.properties
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+*.jks
+*.keystore
+key.properties
+
+# --- IDE (temporary / local) ---
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# --- Logs and caches ---
+*.log
+logs/
+.cache/
+tmp/
+temp/

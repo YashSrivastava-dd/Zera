@@ -1,0 +1,108 @@
+# DECISIONS — ZERA
+
+Architecture and technology decision log. Newest entries at the top.
+
+---
+
+## ADR-008 — Git workflow and infra directory (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Foundation work lands on `feature/zera-foundation` (and similar feature branches); `main` receives changes via merge/PR only. Added top-level `infra/` for future local deployment notes; no nested git repositories.
+
+**Consequences:** First push targets the feature branch; Phase 1.3 continues on feature or new branches as needed.
+
+---
+
+## ADR-009 — Root environment template (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Single root `.env.example` for backend/dev tooling defaults (`OLLAMA_BASE_URL`, `ENABLE_CLOUD_AI=false`, etc.). Mobile uses dart-define or non-secret config layers—not backend credentials in the Flutter tree.
+
+**Consequences:** Copy `.env` locally; both apps document their config in Phase 1.3+.
+
+---
+
+## ADR-001 — Monorepo layout (2026-12-13)
+
+**Status:** Accepted
+**Context:** Greenfield project; personal scale; mobile + optional backend + docs.
+
+**Decision:**
+
+```
+apps/mobile/     # Flutter application
+backend/         # FastAPI (optional, LAN-local); app/ + tests/
+docs/            # Product and engineering docs
+scripts/         # Dev helpers (lint, setup, doctor)
+infra/           # Local infra notes (optional Docker compose later)
+```
+
+**Consequences:** Single clone for all work; clear boundary for Phase 1.2 bootstrap. No `packages/` until shared code appears.
+
+---
+
+## ADR-002 — Local-first with optional Mac services (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Mobile app owns authoritative offline data (Drift/SQLite). Backend and Ollama are **enhancements** contacted over configurable LAN URLs (e.g. `http://<mac-host>:11434` for Ollama, `http://<mac-host>:8000` for API).
+
+**Mobile behaviour:**
+
+- Offline: deterministic command handling, local DB, queued sync flags (later phases).
+- Online to Mac: AI chat, heavy compute, optional backup.
+- No Mac: degrade AI features; planner/journal/habits still work.
+
+**Consequences:** Requires clear connectivity state in UI; no silent cloud dependency.
+
+---
+
+## ADR-003 — Feature-first modularisation (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Under `apps/mobile/lib/`, organise by feature (`features/<name>/` with `data`, `domain`, `presentation` only as needed). Shared code in `core/` (routing, theme, network, crypto).
+
+**Consequences:** Avoids premature clean-architecture boilerplate; scales with roadmap phases.
+
+---
+
+## ADR-004 — AI provider abstraction (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Define `AiClient` interface with Ollama as first implementation; structured JSON responses via schema-validated parsing (Pydantic on backend; Dart models on mobile).
+
+**Consequences:** Phase 5 can ship Ollama-only without blocking future local or on-device models.
+
+---
+
+## ADR-005 — Jyotish computation vs interpretation (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Planetary positions and dashas from a **deterministic astronomy library** (language TBD in Phase 11 — e.g. Python Swiss Ephemeris on backend or vetted Dart/FFI). LLMs may explain **only** with chart JSON as input, never as ephemeris source.
+
+**Consequences:** Phase 11 needs explicit library evaluation and licensing check (Swiss Ephemeris licensing).
+
+---
+
+## ADR-006 — Spiritual content sourcing (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Scripture text and translations stored as curated, versioned assets with source metadata; no hallucinated verses in production paths.
+
+**Consequences:** Content pipeline work in Phase 10; legal/licensing review for translations.
+
+---
+
+## ADR-007 — Phase 1.1 scope boundaries (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** No `flutter create`, no dependency installs, no git commit/push in subphase 1.1.
+
+**Consequences:** Tooling gaps documented in [ENVIRONMENT_AUDIT.md](ENVIRONMENT_AUDIT.md); resolution deferred to 1.2–1.3.
