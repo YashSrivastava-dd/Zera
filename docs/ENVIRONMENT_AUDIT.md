@@ -1,6 +1,6 @@
 # ENVIRONMENT_AUDIT — ZERA
 
-**Last audit:** 2026-12-13 (Phase 1.3)
+**Last audit:** 2026-12-13 (Phase 1.5)
 **Machine:** MacBook Apple Silicon (M1-class), 8 GB RAM
 **Workspace:** `/Users/yashsrivastava/Desktop/zera`
 
@@ -30,9 +30,9 @@ Legend: **VERIFIED** · **MISSING** · **UNKNOWN** · **NOT REQUIRED** · **BLOC
 
 ---
 
-## C. Toolchain (Phase 1.2 verification)
+## C. Toolchain (Phase 1.5 verification)
 
-Commands run where applicable; `flutter doctor -v` **NOT RUN** (no working Flutter on PATH).
+`flutter doctor -v` run with PATH including `~/development/flutter/bin` and `~/.local/bin`.
 
 | Tool | Status | Version / notes |
 |------|--------|-----------------|
@@ -41,9 +41,17 @@ Commands run where applicable; `flutter doctor -v` **NOT RUN** (no working Flutt
 | Flutter (stable) | **VERIFIED** | 3.50.3 at `~/development/flutter` |
 | Dart | **VERIFIED** | 3.14.3 |
 | Flutter (iCloud copy) | **BLOCKED** | Legacy path; do not use |
-| Python 3.11+ | **MISSING** | System only: **3.9.6** (`/usr/bin/python3`) |
+| Python 3.11+ (backend venv) | **VERIFIED** | **3.12.16** in `backend/.venv` via `uv` |
+| System Python | **VERIFIED** | 3.9.6 (not used for backend) |
+| uv | **VERIFIED** | 0.13.15 in `~/.local/bin` |
+| Shell PATH | **VERIFIED** | `~/.local/bin`; `~/development/flutter/bin` added to `~/.zshrc` (backup created) |
 | pip | **VERIFIED** | 21.2.4 (system) |
-| Xcode (app) | **MISSING** | `/Applications/Xcode.app` absent |
+| Xcode (app) | **MISSING** | `/Applications/Xcode.app` absent — **CLT ≠ iOS builds** |
+| CocoaPods | **MISSING** | Required for iOS plugins when added |
+| Homebrew | **MISSING** | Optional install path for CocoaPods |
+| Android SDK | **NOT REQUIRED** | **MISSING** — secondary platform |
+| Local dev scripts / Makefile | **VERIFIED** | `scripts/`, root `Makefile` |
+| GitHub Actions CI | **VERIFIED** | `.github/workflows/ci.yml` (manual dispatch) |
 | Xcode CLI tools | **VERIFIED** | `/Library/Developer/CommandLineTools` |
 | `xcodebuild` | **MISSING** | Needs full Xcode |
 | CocoaPods | **MISSING** | `pod` not found |

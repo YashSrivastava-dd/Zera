@@ -8,7 +8,7 @@ Founder: Yash Srivastava · [GitHub](https://github.com/YashSrivastava-dd/Zera)
 ## Status
 
 - **Phase:** 1 — Project Foundation
-- **Subphase:** 1.4 — FastAPI backend initialisation (**complete**)
+- **Subphase:** 1.5 — Toolchain, local CI, environment validation (**complete**)
 - See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for current work and next steps.
 
 ## Repository layout
@@ -19,8 +19,17 @@ backend/              # FastAPI (optional LAN service) — see docs/BACKEND_SETU
   app/
   tests/
 docs/                 # Vision, roadmap, standards, audits
-scripts/              # Dev helpers
+scripts/              # doctor, setup, run, test (see docs/LOCAL_DEVELOPMENT.md)
 infra/                # Local deployment notes (future)
+```
+
+## Development (quick)
+
+```bash
+make doctor    # toolchain check
+make setup     # backend .venv
+make test      # backend + mobile tests
+make check     # full local validation
 ```
 
 ## Configuration
@@ -46,6 +55,9 @@ infra/                # Local deployment notes (future)
 | [docs/FLUTTER_SETUP.md](docs/FLUTTER_SETUP.md) | Mobile toolchain, commands, build status |
 | [docs/BACKEND_SETUP.md](docs/BACKEND_SETUP.md) | Python venv, run, test |
 | [docs/API_SPECIFICATION.md](docs/API_SPECIFICATION.md) | REST endpoints and errors |
+| [docs/LOCAL_DEVELOPMENT.md](docs/LOCAL_DEVELOPMENT.md) | Setup, PATH, Makefile |
+| [docs/LOCAL_CI.md](docs/LOCAL_CI.md) | Scripts and GitHub Actions |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common errors |
 | [docs/ENVIRONMENT_AUDIT.md](docs/ENVIRONMENT_AUDIT.md) | Machine and toolchain audit |
 | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) | Live status and next action |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture and technology decisions |

@@ -4,6 +4,26 @@ Architecture and technology decision log. Newest entries at the top.
 
 ---
 
+## ADR-014 — Local dev scripts and manual CI (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Add `scripts/*.sh` + root `Makefile` for doctor, setup, run, and test. GitHub Actions workflow `ci.yml` runs on **workflow_dispatch** only on `ubuntu-latest`; iOS validation remains on developer Mac.
+
+**Consequences:** No automatic CI minutes on every push; Linux job validates Dart/Python only.
+
+---
+
+## ADR-015 — Shell PATH for Flutter (2026-12-13)
+
+**Status:** Accepted
+
+**Decision:** Append duplicate-safe `~/development/flutter/bin` to user `~/.zshrc` with backup file; `~/.local/bin` already present for `uv`.
+
+**Consequences:** New terminal sessions find `flutter` without manual export.
+
+---
+
 ## ADR-012 — Backend Python via uv and pinned requirements (2026-12-13)
 
 **Status:** Accepted

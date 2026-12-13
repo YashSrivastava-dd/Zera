@@ -1,0 +1,61 @@
+# ZERA local CI — manual dispatch only (no push/PR triggers).
+name: CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Backend dependencies
+        working-directory: backend
+        run: |
+          uv venv .venv --python 3.12
+          uv pip install -r requirements.txt
+
+      - name: Ruff check
+        working-directory: backend
+        run: .venv/bin/python -m ruff check .
+
+      - name: Ruff format check
+        working-directory: backend
+        run: .venv/bin/python -m ruff format --check .
+
+      - name: Pytest
+        working-directory: backend
+        run: .venv/bin/python -m pytest -v
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter pub get
+        working-directory: apps/mobile
+        run: flutter pub get
+
+      - name: Dart format check
+        working-directory: apps/mobile
+        run: dart format --output=none --set-exit-if-changed lib test
+
+      - name: Flutter analyze
+        working-directory: apps/mobile
+        run: flutter analyze
+
+      - name: Flutter test
+        working-directory: apps/mobile
+        run: flutter test
