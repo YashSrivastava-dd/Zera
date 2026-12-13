@@ -21,7 +21,8 @@
 - [x] `.cursor/rules/zera.mdc`
 - [x] Updated README, ENVIRONMENT_AUDIT, DECISIONS, DEVELOPMENT_ROADMAP
 - [x] Toolchain re-verification (see blockers below)
-- [x] Commit: `chore: initialize ZERA monorepo and development configuration`
+- [x] Commit `8cffa84` — `chore: initialize ZERA monorepo and development configuration`
+- [x] Push to `origin/feature/zera-foundation` (**VERIFIED**)
 
 ## Pending (Phase 1.3 — Toolchain setup)
 
@@ -52,7 +53,7 @@
 |----|-------|----------|
 | K-004 | iCloud-hosted Flutter SDK hangs when invoked | High — use fresh install |
 | K-005 | No Python 3.11+ on PATH | Medium — 1.3 |
-| K-002 | GitHub auth for push | Unknown until push attempt |
+| K-002 | GitHub HTTPS push | **Resolved** — push succeeded (Dec 13) |
 
 ## Test results
 
